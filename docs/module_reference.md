@@ -94,19 +94,6 @@ For completeness and Galaxy-readiness analysis, also see:
 | `cimc_tech_support_action` | action | export support bundle |
 | `cimc_signing_request_action` | action | OEM signing request workflow |
 
-## Intersight Unified Edge And Host Images
-
-| Module | Type | Purpose |
-|---|---|---|
-| `intersight_unified_edge_blueprint_info` | info | discover product-owned Unified Edge workload blueprints and required inputs |
-| `intersight_os_image_info` | info | list OS ISO records in the Intersight software repository |
-| `intersight_os_image_upload` | config | ensure a software repository OS image from local, HTTP/S, NFS, or CIFS sources |
-| `intersight_host_image_info` | info | resolve OS vendor, supported version, OS image, SCU image, and optional config file into Unified Edge `OsDetails` |
-| `intersight_unified_edge_workload_definition` | config | create or update Unified Edge workload definitions from blueprint references |
-| `intersight_unified_edge_workload_definition_info` | info | read workload definitions |
-| `intersight_unified_edge_workload_deployment` | config | create, prepare, deploy, and manage workload deployments |
-| `intersight_unified_edge_workload_instance_info` | info | read concrete workload instances and deployment status |
-
 ## Documentation Notes
 
 - prefer `*_info` modules for discovery and verification

@@ -2,8 +2,6 @@
 
 This repository contains Cisco CIMC Redfish and OEM-focused Ansible modules, examples, documentation, and tests.
 
-Unified Edge and Intersight fleet automation lives separately in `raghukrishnamurthy/unified_edge`.
-
 ## Scope
 
 - CIMC Redfish discovery and raw API access.
