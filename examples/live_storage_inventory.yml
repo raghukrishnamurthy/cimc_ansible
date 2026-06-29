@@ -1,0 +1,16 @@
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Collect storage inventory
+      cisco.cimc.cimc_storage_info:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        system_id: "{{ cimc_system_id }}"
+        expand: true
+      register: cimc_storage
+
+    - name: Show storage inventory
+      ansible.builtin.debug:
+        var: cimc_storage

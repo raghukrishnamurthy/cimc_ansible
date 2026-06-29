@@ -1,0 +1,58 @@
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Get Redfish service root
+      cisco.cimc.cimc_rest_api:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        method: GET
+        path: /redfish/v1
+      register: redfish_root
+
+    - name: Show service root
+      ansible.builtin.debug:
+        var: redfish_root.response.json
+
+    - name: Get systems collection
+      cisco.cimc.cimc_rest_api:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        method: GET
+        path: /redfish/v1/Systems
+      register: redfish_systems
+
+    - name: Show systems collection
+      ansible.builtin.debug:
+        var: redfish_systems.response.json
+
+    - name: Get managers collection
+      cisco.cimc.cimc_rest_api:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        method: GET
+        path: /redfish/v1/Managers
+      register: redfish_managers
+
+    - name: Show managers collection
+      ansible.builtin.debug:
+        var: redfish_managers.response.json
+
+    - name: Get chassis collection
+      cisco.cimc.cimc_rest_api:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        method: GET
+        path: /redfish/v1/Chassis
+      register: redfish_chassis
+
+    - name: Show chassis collection
+      ansible.builtin.debug:
+        var: redfish_chassis.response.json

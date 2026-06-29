@@ -1,0 +1,15 @@
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Collect system inventory
+      cisco.cimc.cimc_system_info:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        system_id: "{{ cimc_system_id | default('1') }}"
+      register: cimc_system
+
+    - name: Show system inventory
+      ansible.builtin.debug:
+        var: cimc_system

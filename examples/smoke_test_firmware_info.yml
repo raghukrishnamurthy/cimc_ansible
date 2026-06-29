@@ -1,0 +1,19 @@
+- hosts: localhost
+  gather_facts: false
+  vars:
+    cimc_baseuri: "https://192.0.2.10"
+    cimc_username: "admin"
+    cimc_password: "password"
+  tasks:
+    - name: Read CIMC firmware inventory
+      cisco.cimc.cimc_firmware_info:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+      register: firmware_info
+
+    - name: Show firmware inventory
+      ansible.builtin.debug:
+        var: firmware_info.redfish_facts
+

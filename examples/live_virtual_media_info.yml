@@ -1,0 +1,15 @@
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Collect virtual media inventory
+      cisco.cimc.cimc_virtual_media_policy_info:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        manager_id: "{{ cimc_manager_id | default('CIMC') }}"
+      register: cimc_virtual_media
+
+    - name: Show virtual media inventory
+      ansible.builtin.debug:
+        var: cimc_virtual_media

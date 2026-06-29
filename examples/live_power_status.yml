@@ -1,0 +1,29 @@
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Collect system power state
+      cisco.cimc.cimc_system_info:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        system_id: "{{ cimc_system_id }}"
+      register: cimc_system
+
+    - name: Collect chassis power resources
+      cisco.cimc.cimc_power_info:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        chassis_id: "{{ cimc_chassis_id | default('1') }}"
+      register: cimc_power
+
+    - name: Show power-related results
+      ansible.builtin.debug:
+        msg:
+          system_power_state: "{{ cimc_system.system.PowerState | default('unknown') }}"
+          system_health: "{{ cimc_system.system.Status.Health | default('unknown') }}"
+          chassis_power_path: "{{ cimc_power.power_path | default('n/a') }}"
+          chassis_control_path: "{{ cimc_power.controls_path | default('n/a') }}"
+          chassis_power_summary: "{{ cimc_power.summary | default({}) }}"

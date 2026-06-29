@@ -1,0 +1,17 @@
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Collect network adapter inventory
+      cisco.cimc.cimc_network_adapter_info:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        chassis_id: "{{ cimc_chassis_id | default('1') }}"
+        system_id: "{{ cimc_system_id }}"
+        expand: true
+      register: cimc_network
+
+    - name: Show network adapter inventory
+      ansible.builtin.debug:
+        var: cimc_network

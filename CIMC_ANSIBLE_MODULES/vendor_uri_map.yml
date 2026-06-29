@@ -1,0 +1,103 @@
+vendors:
+  cisco_cimc:
+    description: Cisco CIMC Redfish and Cisco OEM path conventions
+    service_root: /redfish/v1
+    collections:
+      systems: /redfish/v1/Systems
+      managers: /redfish/v1/Managers
+      chassis: /redfish/v1/Chassis
+      update_service: /redfish/v1/UpdateService
+      event_service: /redfish/v1/EventService
+      task_service: /redfish/v1/TaskService
+      account_service: /redfish/v1/AccountService
+      registries: /redfish/v1/Registries
+    common_ids:
+      manager: CIMC
+      chassis: "1"
+      system: discover
+    resource_templates:
+      system: /redfish/v1/Systems/{system_id}
+      bios: /redfish/v1/Systems/{system_id}/Bios
+      processors: /redfish/v1/Systems/{system_id}/Processors
+      memory: /redfish/v1/Systems/{system_id}/Memory
+      memory_domains: /redfish/v1/Systems/{system_id}/MemoryDomains
+      ethernet_interfaces: /redfish/v1/Systems/{system_id}/EthernetInterfaces
+      network_interfaces: /redfish/v1/Systems/{system_id}/NetworkInterfaces
+      pcie_devices: /redfish/v1/Systems/{system_id}/PCIeDevices
+      storage: /redfish/v1/Systems/{system_id}/Storage
+      secure_boot: /redfish/v1/Systems/{system_id}/SecureBoot
+      log_services_system: /redfish/v1/Systems/{system_id}/LogServices
+      manager: /redfish/v1/Managers/{manager_id}
+      manager_ethernet_interfaces: /redfish/v1/Managers/{manager_id}/EthernetInterfaces
+      manager_log_services: /redfish/v1/Managers/{manager_id}/LogServices
+      manager_network_protocol: /redfish/v1/Managers/{manager_id}/NetworkProtocol
+      chassis: /redfish/v1/Chassis/{chassis_id}
+      chassis_power: /redfish/v1/Chassis/{chassis_id}/Power
+      chassis_power_subsystem: /redfish/v1/Chassis/{chassis_id}/PowerSubsystem
+      chassis_thermal: /redfish/v1/Chassis/{chassis_id}/Thermal
+      chassis_sensors: /redfish/v1/Chassis/{chassis_id}/Sensors
+      chassis_network_adapters: /redfish/v1/Chassis/{chassis_id}/NetworkAdapters
+      event_subscriptions: /redfish/v1/EventService/Subscriptions
+      firmware_inventory: /redfish/v1/UpdateService/FirmwareInventory
+      software_inventory: /redfish/v1/UpdateService/SoftwareInventory
+    oem_resource_templates:
+      internal_storage: /redfish/v1/Managers/{manager_id}/Oem/CiscoInternalStorage/{storage_id}
+      internal_storage_partition: /redfish/v1/Managers/{manager_id}/Oem/CiscoInternalStorage/{storage_id}/CiscoPartition/{partition_name}
+      internal_storage_file: /redfish/v1/Managers/{manager_id}/Oem/CiscoInternalStorage/{storage_id}/CiscoPartition/{partition_name}/CiscoFile/{file_name}
+      opaque: /redfish/v1/Oem/CiscoOpaque
+      registries_oem_cisco: /redfish/v1/Registries/Oem/Cisco/{registry_name}
+      spdm_trust_store_certificates: /redfish/v1/Managers/{manager_id}/Oem/Cisco/SPDMTrustStore/Certificates
+    action_templates:
+      system_reset: /redfish/v1/Systems/{system_id}/Actions/ComputerSystem.Reset
+      bios_reset: /redfish/v1/Systems/{system_id}/Bios/Actions/Bios.ResetBios
+      bios_cmos_reset: /redfish/v1/Systems/{system_id}/Actions/Oem/ComputerSystem.ResetBIOSCMOS
+      prepare_os_install: /redfish/v1/UpdateService/Actions/Oem/CiscoUCSExtensions.PrepareOSInstall
+      ucs_update: /redfish/v1/UpdateService/Actions/Oem/CiscoUCSExtensions.UCSUpdate
+      signing_request: /redfish/v1/Managers/{manager_id}/Actions/Oem/CiscoUCSExtensions.SigningRequest
+      export_tech_support: /redfish/v1/Managers/{manager_id}/Actions/Oem/CiscoUCSExtensions.ExportTechSupport
+      reset_kvm: /redfish/v1/Managers/{manager_id}/NetworkProtocol/Actions/Oem/CiscoUCSExtensions.ResetKVM
+      syslog_test: /redfish/v1/Managers/{manager_id}/LogServices/CIMC/Actions/Oem/CiscoUCSExtensions.TestRemoteSyslogCfg
+      internal_storage_reset_to_default: /redfish/v1/Managers/{manager_id}/Oem/CiscoInternalStorage/{storage_id}/Actions/CiscoInternalStorage.ResetToDefault
+
+  dell_idrac:
+    description: Dell iDRAC Redfish path conventions
+    service_root: /redfish/v1
+    collections:
+      systems: /redfish/v1/Systems
+      managers: /redfish/v1/Managers
+      chassis: /redfish/v1/Chassis
+      update_service: /redfish/v1/UpdateService
+    common_ids:
+      manager: iDRAC.Embedded.1
+      system: System.Embedded.1
+      chassis: System.Embedded.1
+    resource_templates:
+      system: /redfish/v1/Systems/{system_id}
+      manager: /redfish/v1/Managers/{manager_id}
+      chassis: /redfish/v1/Chassis/{chassis_id}
+      bios: /redfish/v1/Systems/{system_id}/Bios
+      storage: /redfish/v1/Systems/{system_id}/Storage
+      ethernet_interfaces: /redfish/v1/Managers/{manager_id}/EthernetInterfaces
+      firmware_inventory: /redfish/v1/UpdateService/FirmwareInventory
+    notes:
+      - Dell usually has stable embedded IDs, so discovery is less critical than on CIMC.
+
+  hpe_ilo:
+    description: HPE iLO Redfish path conventions
+    service_root: /redfish/v1
+    collections:
+      systems: /redfish/v1/Systems
+      managers: /redfish/v1/Managers
+      chassis: /redfish/v1/Chassis
+    common_ids:
+      manager: "1"
+      system: "1"
+      chassis: "1"
+    resource_templates:
+      system: /redfish/v1/Systems/{system_id}
+      manager: /redfish/v1/Managers/{manager_id}
+      chassis: /redfish/v1/Chassis/{chassis_id}
+      bios: /redfish/v1/Systems/{system_id}/Bios
+      ethernet_interfaces: /redfish/v1/Managers/{manager_id}/EthernetInterfaces
+    notes:
+      - HPE often uses simple numeric IDs, but OEM actions and attribute names still vary by generation.

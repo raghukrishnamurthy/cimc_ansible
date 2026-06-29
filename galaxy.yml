@@ -1,0 +1,21 @@
+namespace: cisco
+name: cimc
+version: 0.1.0
+readme: README.md
+authors:
+  - OpenAI Codex
+description: Cisco CIMC Redfish and OEM-focused Ansible collection scaffold.
+license:
+  - Apache-2.0
+tags:
+  - cisco
+  - cimc
+  - redfish
+  - ansible
+repository: https://github.com/raghukrishnamurthy/cimc_ansible
+documentation: https://github.com/raghukrishnamurthy/cimc_ansible/tree/main/docs
+homepage: https://github.com/raghukrishnamurthy/cimc_ansible
+issues: https://github.com/raghukrishnamurthy/cimc_ansible/issues
+build_ignore:
+  - outputs
+  - .git

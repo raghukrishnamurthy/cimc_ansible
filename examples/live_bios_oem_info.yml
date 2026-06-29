@@ -1,0 +1,26 @@
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Collect standard Redfish BIOS settings
+      cisco.cimc.cimc_bios_policy_info:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        system_id: "{{ cimc_system_id }}"
+      register: cimc_bios
+
+    - name: Collect Cisco OEM opaque resource
+      cisco.cimc.cimc_opaque_info:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+      register: cimc_opaque
+
+    - name: Show BIOS and OEM summaries
+      ansible.builtin.debug:
+        msg:
+          bios_attribute_count: "{{ (cimc_bios.bios.Attributes | default({})) | length }}"
+          bios_actions: "{{ cimc_bios.bios.Actions | default({}) }}"
+          oem_opaque_item_count: "{{ (cimc_opaque.opaque_items | default([])) | length }}"

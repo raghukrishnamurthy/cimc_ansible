@@ -1,0 +1,24 @@
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Perform virtual media action
+      cisco.cimc.cimc_virtual_media_policy:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        manager_id: "{{ cimc_manager_id | default('CIMC') }}"
+        media_id: "{{ cimc_media_id }}"
+        state: "{{ cimc_media_state }}"
+        image: "{{ cimc_media_image | default(omit) }}"
+        remote_username: "{{ cimc_remote_username | default(omit) }}"
+        remote_password: "{{ cimc_remote_password | default(omit) }}"
+        transfer_protocol_type: "{{ cimc_transfer_protocol_type | default(omit) }}"
+        transfer_method: "{{ cimc_transfer_method | default(omit) }}"
+        inserted: "{{ cimc_inserted | default(omit) }}"
+        write_protected: "{{ cimc_write_protected | default(omit) }}"
+      register: cimc_virtual_media_action
+
+    - name: Show virtual media action result
+      ansible.builtin.debug:
+        var: cimc_virtual_media_action

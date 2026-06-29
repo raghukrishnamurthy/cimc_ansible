@@ -1,0 +1,15 @@
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Collect standard Redfish BIOS settings
+      cisco.cimc.cimc_bios_policy_info:
+        baseuri: "{{ cimc_baseuri }}"
+        username: "{{ cimc_username }}"
+        password: "{{ cimc_password }}"
+        validate_certs: false
+        system_id: "{{ cimc_system_id }}"
+      register: cimc_bios
+
+    - name: Show BIOS settings
+      ansible.builtin.debug:
+        var: cimc_bios
